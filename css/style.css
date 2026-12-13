@@ -1,0 +1,975 @@
+
+@font-face {
+  font-family: 'Merguda Serif';
+  src: url('../fonts/MergudaSerif_PERSONAL_USE_ONLY.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================
+   COLOR PALETTE
+   ========================================= */
+
+:root {
+  --bg-grad: linear-gradient(300deg, #F5EEDD 5%, #C4DAE8 90%);
+  --surface: linear-gradient(10deg, #C4DAE8 60%, #F5EEDD 100%);
+  --surface-soft: #D5E5ED;
+  --border: #930500;
+  --border-strong: #A9C8DD;
+  --text: #930500;
+  --muted: #586B70;
+  --accent: #930500;
+  --accent-grad: linear-gradient(135deg, #8B1E2D 0%, #B83246 100%);
+  --accent-soft: #F3DFD9;
+  --danger: #B91C1C;
+  --danger-soft: #FCE8E6;
+}
+
+/* =========================================
+   GLOBAL
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  padding: 28px 16px 48px;
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+
+  background-image:
+    radial-gradient(circle, rgba(147, 5, 0, 0.13) 1.2px, transparent 1.5px),
+    radial-gradient(circle, rgba(169, 200, 221, 0.35) 2px, transparent 2.5px),
+    var(--bg-grad);
+
+  background-size:
+    28px 28px,
+    45px 45px,
+    cover;
+
+  background-position:
+    0 0,
+    15px 20px,
+    center;
+}
+
+/* =========================================
+   VINTAGE BACKGROUND DECORATION
+   ========================================= */
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  white-space: pre;
+  line-height: 1.8;
+  font-family: Georgia, serif;
+  color: var(--accent);
+  opacity: 0.38;
+}
+
+body::before {
+  content:
+    "✦  ·  ˚  ❀\A"
+    "  ♡   ✧\A"
+    "     ୨୧\A"
+    "  ·  ✿  ·";
+
+  top: 4%;
+  left: 3%;
+  font-size: 23px;
+  transform: rotate(-12deg);
+}
+
+body::after {
+  content:
+    "  ✧  ·  ♡\A"
+    "୨୧    ✦\A"
+    "   ❀  ·\A"
+    "✧      ˚";
+
+  right: 3%;
+  bottom: 5%;
+  font-size: 25px;
+  transform: rotate(12deg);
+}
+
+/* =========================================
+   MAIN APP BOX
+   ========================================= */
+
+.todo-app {
+  position: relative;
+  z-index: 1;
+
+  background: var(--surface);
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 26px;
+  border-radius: 18px;
+
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--accent);
+
+  box-shadow:
+    0 12px 32px rgba(15, 36, 25, 0.08),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+}
+
+/* Aksen bunga kecil pada box utama */
+.todo-app::before {
+  content: "✿";
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 17px;
+  color: var(--accent);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-family: 'Merguda Serif', Georgia, serif;
+  font-weight: normal;
+  font-size: 23px;
+}
+
+.app-header h1::after {
+  content: " ✧";
+  color: var(--accent);
+  font-size: 0.65em;
+  vertical-align: top;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.counter-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* =========================================
+   TODO FORM
+   ========================================= */
+
+.todo-form {
+  position: relative;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
+
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.25),
+    2px 4px 10px rgba(91, 55, 40, 0.05);
+
+  background-image:
+    radial-gradient(circle at 96% 8%, rgba(147, 5, 0, 0.09) 2px, transparent 3px);
+}
+
+/* Garis dekorasi dalam form */
+.todo-form::after {
+  content: "✧";
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-family: Georgia, serif;
+  color: var(--accent);
+  opacity: 0.35;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#todo-input,
+#todo-course {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fffdf7;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#todo-input {
+  flex: 1;
+}
+
+#todo-course:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.course-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#todo-input:focus,
+#todo-deadline:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* =========================================
+   BUTTON TAMBAH
+   ========================================= */
+
+.btn-tambah {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-tambah:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+/* =========================================
+   FORM META
+   ========================================= */
+
+.form-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.priority-row,
+.deadline-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-title,
+.deadline-wrap label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.radio-option input {
+  accent-color: var(--accent);
+}
+
+#todo-deadline {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.form-error {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--danger);
+  min-height: 18px;
+}
+
+/* =========================================
+   TOOLBAR
+   ========================================= */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--accent-grad);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.btn-clear {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-clear:hover {
+  color: var(--danger);
+}
+
+/* =========================================
+   TODO LIST
+   ========================================= */
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+
+  border: 1px solid rgba(147, 5, 0, 0.55);
+  border-left: 4px solid var(--accent);
+
+  box-shadow:
+    2px 3px 8px rgba(91, 55, 40, 0.05),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+/* Aksen bintang kecil di kartu tugas */
+.todo-item::after {
+  content: "✧";
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  color: var(--accent);
+  font-size: 11px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 16px rgba(15, 36, 25, 0.06),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.todo-item.prio-tinggi {
+  border-left-color: #b91c1c;
+}
+
+.todo-item.prio-sedang {
+  border-left-color: #b45309;
+}
+
+.todo-item.prio-rendah {
+  border-left-color: #15803d;
+}
+
+/* =========================================
+   BUTTON SELESAI
+   ========================================= */
+
+.btn-selesai {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: #ffffff;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.15s ease;
+}
+
+.btn-selesai:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: scale(1.06);
+}
+
+.btn-selesai svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.todo-item.selesai .btn-selesai {
+  background: var(--accent-grad);
+  border-color: transparent;
+}
+
+.todo-item.selesai .btn-selesai svg {
+  opacity: 1;
+}
+
+/* =========================================
+   TODO CONTENT
+   ========================================= */
+
+.todo-left {
+  flex: 1;
+  cursor: pointer;
+}
+
+.todo-title {
+  display: block;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.todo-item.selesai .todo-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* =========================================
+   BADGES
+   ========================================= */
+
+.meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 11.5px;
+}
+
+.prio-badge,
+.deadline-badge,
+.course-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.course-badge {
+  background: #E5F0F5;
+  color: #35596B;
+  border: 1px solid #A9C8DD;
+}
+
+.badge-tinggi {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.badge-sedang {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.badge-rendah {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.deadline-badge {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.deadline-badge.overdue {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+/* =========================================
+   BUTTON HAPUS
+   ========================================= */
+
+.btn-hapus {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-hapus:hover {
+  background: #fee2e2;
+}
+
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+
+.empty-state {
+  text-align: center;
+  padding: 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+
+  background:
+    radial-gradient(circle at 10% 15%, rgba(147, 5, 0, 0.06) 2px, transparent 3px),
+    rgba(255, 253, 247, 0.25);
+}
+
+/* =========================================
+   GENERAL TRANSITIONS
+   ========================================= */
+
+button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 520px) {
+  body {
+    padding: 18px 12px 32px;
+
+    background-size:
+      24px 24px,
+      38px 38px,
+      cover;
+  }
+
+  body::before {
+    top: 2%;
+    left: 2px;
+    font-size: 17px;
+    opacity: 0.3;
+  }
+
+  body::after {
+    right: 2px;
+    bottom: 3%;
+    font-size: 19px;
+    opacity: 0.3;
+  }
+
+  .todo-app {
+    padding: 18px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .btn-tambah {
+    width: 100%;
+  }
+
+  .app-header h1 {
+    font-size: 21px;
+  }
+}
+
+
+/* =========================================
+   TOPIC PAGE
+   ========================================= */
+
+.topic-page {
+  width: 100%;
+}
+
+.topic-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Kartu Topic */
+
+.topic-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 16px;
+  border-radius: 15px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+
+  box-shadow:
+    2px 4px 10px rgba(91, 55, 40, 0.06),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-card::after {
+  content: "✧";
+  position: absolute;
+  top: 5px;
+  right: 9px;
+  font-size: 13px;
+  color: var(--accent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 16px rgba(91, 55, 40, 0.1);
+}
+
+/* Informasi Topic */
+
+.topic-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-info h3 {
+  margin: 0 0 5px;
+  font-family: 'Merguda Serif', Georgia, serif;
+  font-size: 19px;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+
+.topic-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Tombol Topic */
+
+.topic-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-open-topic,
+.btn-edit-topic {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-open-topic {
+  border: none;
+  background: var(--accent-grad);
+  color: white;
+}
+
+.btn-edit-topic {
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn-open-topic:hover,
+.btn-edit-topic:hover {
+  opacity: 0.85;
+}
+
+/* Tombol Kembali */
+
+.btn-back {
+  margin-bottom: 18px;
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-back:hover {
+  background: var(--surface-soft);
+}
+
+/* Halaman yang disembunyikan */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Responsive Topic */
+
+@media (max-width: 520px) {
+  .topic-card {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+
+  .topic-info h3 {
+    font-size: 17px;
+  }
+
+  .topic-actions {
+    gap: 4px;
+  }
+
+  .btn-open-topic,
+  .btn-edit-topic {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   ADD NEW TOPIC
+   ========================================= */
+
+.btn-add-topic {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.topic-form {
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.topic-form label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#topic-name {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fffdf7;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#topic-name:focus {
+  outline: 2px solid var(--accent);
+}
+
+.topic-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-save-topic,
+.btn-cancel-topic {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-save-topic {
+  border: none;
+  background: var(--accent-grad);
+  color: white;
+}
+
+.btn-cancel-topic {
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Memastikan form tugas tetap tampil */
+.detail-page .todo-form {
+  display: block;
+  width: 100%;
+}
+
+
+/* =========================================
+   TOMBOL HAPUS TOPIC
+   ========================================= */
+
+.btn-delete-topic {
+  padding: 8px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-delete-topic:hover {
+  background: var(--danger);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Tampilan tombol Topic di layar kecil */
+@media (max-width: 520px) {
+  .topic-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .btn-delete-topic,
+  .btn-edit-topic,
+  .btn-open-topic {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   PENCARIAN TUGAS
+   ========================================= */
+
+.search-row {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+#todo-search {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fffdf7;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.25s ease;
+}
+
+#todo-search::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+#todo-search:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
