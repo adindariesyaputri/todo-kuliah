@@ -4,28 +4,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>To-Do List Tugas Kuliah</title>
+
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
   <main class="todo-app">
 
-    <!-- HALAMAN TOPIC -->
+    <!-- =================================
+         HALAMAN MY TOPICS
+    ================================== -->
+
     <section id="topic-page" class="topic-page">
+
+      <!-- HEADER TOPIC -->
       <header class="app-header">
+
         <div>
           <h1>My Topics</h1>
           <p>Pilih mata kuliah untuk melihat daftar tugasmu.</p>
         </div>
 
-        <button type="button" id="btn-add-topic" class="btn-add-topic">
-          + Add New Topic
-        </button>
+        <div class="header-actions">
+
+          <button
+            type="button"
+            class="btn-theme"
+            aria-label="Ganti tema"
+            title="Ganti tema"
+          >
+            🌙
+          </button>
+
+          <button
+            type="button"
+            id="btn-add-topic"
+            class="btn-add-topic"
+          >
+            + Add New Topic
+          </button>
+
+        </div>
+
       </header>
 
-      <!-- FORM TAMBAH TOPIC -->
-      <form id="topic-form" class="topic-form" hidden novalidate>
-        <label for="topic-name">Nama Mata Kuliah</label>
+      <!-- FORM TAMBAH / EDIT TOPIC -->
+      <form
+        id="topic-form"
+        class="topic-form"
+        hidden
+        novalidate
+      >
+
+        <label for="topic-name">
+          Nama Mata Kuliah
+        </label>
 
         <input
           type="text"
@@ -34,54 +70,135 @@
           maxlength="60"
         >
 
-        <p id="topic-error" class="form-error" aria-live="polite"></p>
+        <p
+          id="topic-error"
+          class="form-error"
+          aria-live="polite"
+        ></p>
 
         <div class="topic-form-actions">
-          <button type="submit" class="btn-save-topic">
+
+          <button
+            type="submit"
+            class="btn-save-topic"
+          >
             Simpan
           </button>
 
-          <button type="button" id="btn-cancel-topic" class="btn-cancel-topic">
+          <button
+            type="button"
+            id="btn-cancel-topic"
+            class="btn-cancel-topic"
+          >
             Batal
           </button>
+
         </div>
+
       </form>
 
-      <div id="topic-list" class="topic-list">
+      <!-- DAFTAR TOPIC -->
+      <div
+        id="topic-list"
+        class="topic-list"
+      >
         <!-- Topic dibuat oleh JavaScript -->
       </div>
+
     </section>
 
-    <!-- HALAMAN DETAIL TOPIC -->
-    <section id="detail-page" class="detail-page" hidden>
 
-      <button type="button" id="btn-back" class="btn-back">
+    <!-- =================================
+         HALAMAN DETAIL TOPIC
+    ================================== -->
+
+    <section
+      id="detail-page"
+      class="detail-page"
+      hidden
+    >
+
+      <!-- TOMBOL KEMBALI -->
+      <button
+        type="button"
+        id="btn-back"
+        class="btn-back"
+      >
         ← Kembali ke Topics
       </button>
 
+
+      <!-- HEADER DETAIL -->
       <header class="app-header">
+
         <div>
-          <h1 id="detail-title">Nama Mata Kuliah</h1>
-          <p>Daftar tugas untuk mata kuliah ini.</p>
+          <h1 id="detail-title">
+            Nama Mata Kuliah
+          </h1>
+
+          <p>
+            Daftar tugas untuk mata kuliah ini.
+          </p>
         </div>
 
-        <span class="counter-pill" id="sisa-tugas">0 tersisa</span>
+        <div class="header-actions">
+
+          <button
+            type="button"
+            class="btn-theme"
+            aria-label="Ganti tema"
+            title="Ganti tema"
+          >
+            🌙
+          </button>
+
+          <span
+            class="counter-pill"
+            id="sisa-tugas"
+          >
+            0 tersisa
+          </span>
+
+        </div>
+
       </header>
 
-      <!-- FORM TAMBAH TUGAS -->
-      <form id="todo-form" class="todo-form" novalidate>
+
+      <!-- =================================
+           FORM TAMBAH TUGAS
+      ================================== -->
+
+      <form
+        id="todo-form"
+        class="todo-form"
+        novalidate
+      >
+
+        <!-- INPUT NAMA TUGAS -->
         <div class="input-row">
+
           <input
             type="text"
             id="todo-input"
             placeholder="Tulis nama tugas kuliah..."
           >
 
-          <button type="submit" class="btn-tambah">Tambah</button>
+          <button
+            type="submit"
+            class="btn-tambah"
+          >
+            Tambah
+          </button>
+
         </div>
 
+
+        <!-- INPUT MATA KULIAH -->
         <div class="course-row">
-          <label for="todo-course">Mata Kuliah</label>
+
+          <label for="todo-course">
+            Mata Kuliah
+          </label>
 
           <input
             type="text"
@@ -89,64 +206,162 @@
             placeholder="Contoh: Pengolahan Citra Digital"
             maxlength="60"
           >
+
         </div>
 
+
+        <!-- PRIORITAS DAN DEADLINE -->
         <div class="form-meta-row">
+
+          <!-- PRIORITAS -->
           <div class="priority-row">
-            <span class="meta-title">Prioritas:</span>
+
+            <span class="meta-title">
+              Prioritas:
+            </span>
 
             <label class="radio-option">
-              <input type="radio" name="prioritas" value="Tinggi"> Tinggi
+              <input
+                type="radio"
+                name="prioritas"
+                value="Tinggi"
+              >
+              Tinggi
             </label>
 
             <label class="radio-option">
-              <input type="radio" name="prioritas" value="Sedang" checked> Sedang
+              <input
+                type="radio"
+                name="prioritas"
+                value="Sedang"
+                checked
+              >
+              Sedang
             </label>
 
             <label class="radio-option">
-              <input type="radio" name="prioritas" value="Rendah"> Rendah
+              <input
+                type="radio"
+                name="prioritas"
+                value="Rendah"
+              >
+              Rendah
             </label>
+
           </div>
 
+
+          <!-- DEADLINE -->
           <div class="deadline-wrap">
-            <label for="todo-deadline">Deadline:</label>
-            <input type="date" id="todo-deadline">
+
+            <label for="todo-deadline">
+              Deadline:
+            </label>
+
+            <input
+              type="date"
+              id="todo-deadline"
+            >
+
           </div>
+
         </div>
 
-        <p id="form-error" class="form-error" aria-live="polite"></p>
+
+        <!-- PESAN ERROR -->
+        <p
+          id="form-error"
+          class="form-error"
+          aria-live="polite"
+        ></p>
+
       </form>
 
-      <!-- PENCARIAN TUGAS -->
-        <div class="search-row">
+
+      <!-- =================================
+           PENCARIAN TUGAS
+      ================================== -->
+
+      <div class="search-row">
+
         <input
           type="search"
           id="todo-search"
           placeholder="Cari tugas di mata kuliah ini..."
           autocomplete="off"
         >
-        </div>
 
-      <!-- FILTER TUGAS -->
-      <div class="toolbar">
-        <div class="filter-group" id="filter-group">
-          <button type="button" class="filter-btn active" data-filter="semua">Semua</button>
-          <button type="button" class="filter-btn" data-filter="aktif">Aktif</button>
-          <button type="button" class="filter-btn" data-filter="selesai">Selesai</button>
-        </div>
-
-        <button type="button" class="btn-clear" id="btn-clear-done">
-          Hapus yang selesai
-        </button>
       </div>
 
-      <!-- DAFTAR TUGAS -->
-      <ul id="todo-list" class="todo-list"></ul>
+
+      <!-- =================================
+           FILTER TUGAS
+      ================================== -->
+
+      <div class="toolbar">
+
+        <div
+          class="filter-group"
+          id="filter-group"
+        >
+
+          <button
+            type="button"
+            class="filter-btn active"
+            data-filter="semua"
+          >
+            Semua
+          </button>
+
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="aktif"
+          >
+            Aktif
+          </button>
+
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="selesai"
+          >
+            Selesai
+          </button>
+
+        </div>
+
+
+        <!-- HAPUS TUGAS SELESAI -->
+        <button
+          type="button"
+          class="btn-clear"
+          id="btn-clear-done"
+        >
+          Hapus yang selesai
+        </button>
+
+      </div>
+
+
+      <!-- =================================
+           DAFTAR TUGAS
+      ================================== -->
+
+      <ul
+        id="todo-list"
+        class="todo-list"
+      >
+        <!-- Daftar tugas dibuat oleh JavaScript -->
+      </ul>
 
     </section>
 
   </main>
 
+
+  <!-- JAVASCRIPT -->
   <script src="js/script.js"></script>
+
 </body>
 </html>

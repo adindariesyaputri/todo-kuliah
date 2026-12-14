@@ -1,4 +1,8 @@
 
+/* =========================================
+   1. FONT
+   ========================================= */
+
 @font-face {
   font-family: 'Merguda Serif';
   src: url('../fonts/MergudaSerif_PERSONAL_USE_ONLY.otf') format('opentype');
@@ -8,26 +12,59 @@
 }
 
 /* =========================================
-   COLOR PALETTE
+   2. COLOR PALETTE
    ========================================= */
 
 :root {
+  color-scheme: light;
+
   --bg-grad: linear-gradient(300deg, #F5EEDD 5%, #C4DAE8 90%);
   --surface: linear-gradient(10deg, #C4DAE8 60%, #F5EEDD 100%);
   --surface-soft: #D5E5ED;
+
   --border: #930500;
   --border-strong: #A9C8DD;
+
   --text: #930500;
   --muted: #586B70;
+
   --accent: #930500;
   --accent-grad: linear-gradient(135deg, #8B1E2D 0%, #B83246 100%);
   --accent-soft: #F3DFD9;
+
   --danger: #B91C1C;
   --danger-soft: #FCE8E6;
+
+  --card-shadow: 2px 4px 10px rgba(91, 55, 40, 0.06);
+  --inner-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-grad: linear-gradient(300deg, #20252B 5%, #303D49 90%);
+  --surface: linear-gradient(10deg, #344653 60%, #29333D 100%);
+  --surface-soft: #3B4B57;
+
+  --border: #98717A;
+  --border-strong: #718B9B;
+
+  --text: #F0E5D5;
+  --muted: #C0C4C5;
+
+  --accent: #D09A9D;
+  --accent-grad: linear-gradient(135deg, #743C49 0%, #985665 100%);
+  --accent-soft: #49343E;
+
+  --danger: #F08A8A;
+  --danger-soft: #493137;
+
+  --card-shadow: 2px 4px 12px rgba(0, 0, 0, 0.2);
+  --inner-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.035);
 }
 
 /* =========================================
-   GLOBAL
+   3. GLOBAL
    ========================================= */
 
 * {
@@ -37,10 +74,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: var(--bg-grad);
-  color: var(--text);
   padding: 28px 16px 48px;
+
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg-grad);
 
   position: relative;
   isolation: isolate;
@@ -51,19 +89,21 @@ body {
     radial-gradient(circle, rgba(169, 200, 221, 0.35) 2px, transparent 2.5px),
     var(--bg-grad);
 
-  background-size:
-    28px 28px,
-    45px 45px,
-    cover;
+  background-size: 28px 28px, 45px 45px, cover;
+  background-position: 0 0, 15px 20px, center;
 
-  background-position:
-    0 0,
-    15px 20px,
-    center;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle, rgba(208, 154, 157, 0.08) 1.2px, transparent 1.5px),
+    radial-gradient(circle, rgba(113, 139, 155, 0.12) 2px, transparent 2.5px),
+    var(--bg-grad);
 }
 
 /* =========================================
-   VINTAGE BACKGROUND DECORATION
+   4. VINTAGE DECORATION
    ========================================= */
 
 body::before,
@@ -73,6 +113,7 @@ body::after {
   pointer-events: none;
   white-space: pre;
   line-height: 1.8;
+
   font-family: Georgia, serif;
   color: var(--accent);
   opacity: 0.38;
@@ -104,35 +145,42 @@ body::after {
   transform: rotate(12deg);
 }
 
+[data-theme="dark"] body::before,
+[data-theme="dark"] body::after {
+  opacity: 0.2;
+}
+
 /* =========================================
-   MAIN APP BOX
+   5. MAIN APP
    ========================================= */
 
 .todo-app {
   position: relative;
   z-index: 1;
 
-  background: var(--surface);
-  max-width: 580px;
   width: 100%;
+  max-width: 580px;
   margin: 0 auto;
   padding: 26px;
-  border-radius: 18px;
 
+  background: var(--surface);
   border: 1px solid var(--border);
   border-top: 5px solid var(--accent);
+  border-radius: 18px;
 
   box-shadow:
     0 12px 32px rgba(15, 36, 25, 0.08),
-    inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+    var(--inner-shadow);
+
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
-/* Aksen bunga kecil pada box utama */
 .todo-app::before {
   content: "✿";
   position: absolute;
   top: 12px;
   right: 15px;
+
   font-size: 17px;
   color: var(--accent);
   opacity: 0.38;
@@ -140,7 +188,7 @@ body::after {
 }
 
 /* =========================================
-   HEADER
+   6. HEADER
    ========================================= */
 
 .app-header {
@@ -151,11 +199,17 @@ body::after {
   margin-bottom: 20px;
 }
 
+.app-header > div:first-child {
+  min-width: 0;
+}
+
 .app-header h1 {
   margin: 0 0 4px;
+
   font-family: 'Merguda Serif', Georgia, serif;
   font-weight: normal;
   font-size: 23px;
+  overflow-wrap: anywhere;
 }
 
 .app-header h1::after {
@@ -171,42 +225,347 @@ body::after {
   color: var(--muted);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 .counter-pill {
-  font-size: 12px;
-  font-weight: 700;
   padding: 6px 11px;
   border-radius: 999px;
+
   background: var(--accent-soft);
   color: var(--accent);
+
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 /* =========================================
-   TODO FORM
+   7. THEME BUTTON
+   ========================================= */
+
+.btn-theme {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--surface-soft);
+  color: var(--text);
+
+  font-size: 18px;
+  cursor: pointer;
+
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.btn-theme:hover {
+  transform: rotate(12deg);
+}
+
+/* =========================================
+   8. GENERAL BUTTON
+   ========================================= */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   9. TOPIC PAGE
+   ========================================= */
+
+.topic-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.topic-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Kartu Topic */
+
+.topic-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 15px;
+
+  box-shadow: var(--card-shadow), var(--inner-shadow);
+}
+
+.topic-card::after {
+  content: "✧";
+  position: absolute;
+  top: 5px;
+  right: 9px;
+
+  font-size: 13px;
+  color: var(--accent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.topic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(91, 55, 40, 0.1);
+}
+
+/* Informasi Topic */
+
+.topic-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.topic-info h3 {
+  margin: 0 0 5px;
+
+  font-family: 'Merguda Serif', Georgia, serif;
+  font-size: 19px;
+  font-weight: normal;
+
+  overflow-wrap: anywhere;
+}
+
+.topic-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Tombol Topic */
+
+.topic-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-open-topic,
+.btn-edit-topic,
+.btn-delete-topic {
+  padding: 7px 11px;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-open-topic {
+  border: none;
+  background: var(--accent-grad);
+  color: white;
+}
+
+.btn-edit-topic {
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn-delete-topic {
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn-open-topic:hover,
+.btn-edit-topic:hover {
+  opacity: 0.85;
+}
+
+.btn-delete-topic:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* =========================================
+   10. ADD TOPIC FORM
+   ========================================= */
+
+.btn-add-topic {
+  flex-shrink: 0;
+
+  padding: 9px 14px;
+  border: none;
+  border-radius: 999px;
+
+  background: var(--accent-grad);
+  color: white;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.topic-form {
+  margin-bottom: 18px;
+  padding: 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface-soft);
+}
+
+.topic-form label {
+  display: block;
+  margin-bottom: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#topic-name {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: #fffdf7;
+  color: #930500;
+
+  font-size: 14px;
+}
+
+[data-theme="dark"] #topic-name {
+  background: #29343D;
+  color: var(--text);
+}
+
+.topic-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-save-topic,
+.btn-cancel-topic {
+  padding: 8px 14px;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-save-topic {
+  border: none;
+  background: var(--accent-grad);
+  color: white;
+}
+
+.btn-cancel-topic {
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* =========================================
+   11. BACK BUTTON
+   ========================================= */
+
+.btn-back {
+  margin-bottom: 18px;
+  padding: 7px 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.btn-back:hover {
+  background: var(--surface-soft);
+}
+
+/* =========================================
+   12. TODO FORM
    ========================================= */
 
 .todo-form {
   position: relative;
-  background: var(--surface-soft);
+
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 16px;
+
+  background-color: var(--surface-soft);
+  background-image:
+    radial-gradient(circle at 96% 8%, rgba(147, 5, 0, 0.09) 2px, transparent 3px);
+
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 18px;
 
   box-shadow:
     inset 0 0 0 2px rgba(255, 255, 255, 0.25),
     2px 4px 10px rgba(91, 55, 40, 0.05);
-
-  background-image:
-    radial-gradient(circle at 96% 8%, rgba(147, 5, 0, 0.09) 2px, transparent 3px);
 }
 
-/* Garis dekorasi dalam form */
+[data-theme="dark"] .todo-form {
+  background-image:
+    radial-gradient(circle at 96% 8%, rgba(208, 154, 157, 0.12) 2px, transparent 3px);
+}
+
 .todo-form::after {
   content: "✧";
   position: absolute;
   right: 12px;
   bottom: 8px;
+
   font-family: Georgia, serif;
   color: var(--accent);
   opacity: 0.35;
@@ -221,64 +580,79 @@ body::after {
 }
 
 #todo-input,
-#todo-course {
+#todo-course,
+#todo-search {
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
+
   border: 1px solid var(--border);
   border-radius: 12px;
+
   background: #fffdf7;
-  color: var(--text);
+  color: #930500;
+
+  font-family: inherit;
   font-size: 14px;
+}
+
+[data-theme="dark"] #todo-input,
+[data-theme="dark"] #todo-course,
+[data-theme="dark"] #todo-search {
+  background: #29343D;
+  color: var(--text);
 }
 
 #todo-input {
   flex: 1;
 }
 
-#todo-course:focus {
+#todo-input:focus,
+#todo-course:focus,
+#todo-deadline:focus,
+#todo-search:focus,
+#topic-name:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
 }
+
+/* Tombol Tambah Tugas */
+
+.btn-tambah {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+
+  background: var(--accent-grad);
+  color: white;
+
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.btn-tambah:hover {
+  opacity: 0.94;
+}
+
+/* Mata Kuliah */
 
 .course-row {
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-bottom: 12px;
+
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
 }
 
-#todo-input:focus,
-#todo-deadline:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: -1px;
+#todo-course {
+  width: 100%;
 }
 
 /* =========================================
-   BUTTON TAMBAH
-   ========================================= */
-
-.btn-tambah {
-  padding: 10px 18px;
-  border: none;
-  border-radius: 999px;
-  background: var(--accent-grad);
-  color: #ffffff;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.btn-tambah:hover {
-  transform: translateY(-1px);
-  opacity: 0.94;
-}
-
-/* =========================================
-   FORM META
+   13. PRIORITY AND DEADLINE
    ========================================= */
 
 .form-meta-row {
@@ -287,6 +661,7 @@ body::after {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+
   font-size: 13px;
 }
 
@@ -309,9 +684,13 @@ body::after {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 999px;
+
   border: 1px solid var(--border);
+  border-radius: 999px;
+
   background: var(--surface);
+  color: var(--text);
+
   cursor: pointer;
 }
 
@@ -320,22 +699,45 @@ body::after {
 }
 
 #todo-deadline {
+  max-width: 100%;
   padding: 5px 10px;
-  border-radius: 8px;
+
   border: 1px solid var(--border);
+  border-radius: 8px;
+
   background: var(--surface);
-  cursor: pointer;
+  color: var(--text);
 }
 
 .form-error {
-  margin: 8px 0 0;
-  font-size: 12.5px;
-  color: var(--danger);
   min-height: 18px;
+  margin: 8px 0 0;
+
+  color: var(--danger);
+  font-size: 12.5px;
 }
 
 /* =========================================
-   TOOLBAR
+   14. SEARCH
+   ========================================= */
+
+.search-row {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+#todo-search {
+  padding: 11px 14px;
+  font-size: 13px;
+}
+
+#todo-search::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* =========================================
+   15. TOOLBAR AND FILTER
    ========================================= */
 
 .toolbar {
@@ -344,38 +746,42 @@ body::after {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+
   margin-bottom: 14px;
 }
 
 .filter-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .filter-btn {
   padding: 6px 12px;
-  border-radius: 999px;
+
   border: 1px solid var(--border);
+  border-radius: 999px;
+
   background: var(--surface);
   color: var(--muted);
+
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .filter-btn.active {
   background: var(--accent-grad);
-  color: #ffffff;
+  color: white;
   border-color: transparent;
 }
 
 .btn-clear {
-  background: none;
   border: none;
+  background: none;
   color: var(--muted);
+
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .btn-clear:hover {
@@ -383,44 +789,47 @@ body::after {
 }
 
 /* =========================================
-   TODO LIST
+   16. TODO LIST
    ========================================= */
 
 .todo-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
 }
 
 .todo-item {
   position: relative;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+
+  min-width: 0;
   padding: 12px 14px;
-  border-radius: 16px;
+
   background: var(--surface);
-
-  border: 1px solid rgba(147, 5, 0, 0.55);
+  border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
+  border-radius: 16px;
 
-  box-shadow:
-    2px 3px 8px rgba(91, 55, 40, 0.05),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
-
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: var(--card-shadow), var(--inner-shadow);
 }
 
-/* Aksen bintang kecil di kartu tugas */
 .todo-item::after {
   content: "✧";
   position: absolute;
   top: 3px;
   right: 8px;
+
   color: var(--accent);
   font-size: 11px;
   opacity: 0.3;
@@ -429,9 +838,6 @@ body::after {
 
 .todo-item:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 6px 16px rgba(15, 36, 25, 0.06),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
 }
 
 .todo-item.prio-tinggi {
@@ -447,47 +853,42 @@ body::after {
 }
 
 /* =========================================
-   BUTTON SELESAI
+   17. COMPLETE BUTTON
    ========================================= */
 
 .btn-selesai {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid var(--border-strong);
-  background: var(--surface);
-  color: #ffffff;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
+  width: 24px;
+  height: 24px;
   padding: 0;
   flex-shrink: 0;
-  cursor: pointer;
 
-  transition:
-    background 0.16s ease,
-    border-color 0.16s ease,
-    transform 0.15s ease;
-}
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
 
-.btn-selesai:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  transform: scale(1.06);
+  background: var(--surface);
+  color: white;
 }
 
 .btn-selesai svg {
   width: 14px;
   height: 14px;
+
+  fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  fill: none;
+
   opacity: 0;
-  transition: opacity 0.15s ease;
+}
+
+.btn-selesai:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .todo-item.selesai .btn-selesai {
@@ -500,18 +901,20 @@ body::after {
 }
 
 /* =========================================
-   TODO CONTENT
+   18. TODO CONTENT
    ========================================= */
 
 .todo-left {
   flex: 1;
+  min-width: 0;
   cursor: pointer;
 }
 
 .todo-title {
   display: block;
-  font-weight: 600;
   font-size: 14.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .todo-item.selesai .todo-title {
@@ -520,7 +923,7 @@ body::after {
 }
 
 /* =========================================
-   BADGES
+   19. BADGES
    ========================================= */
 
 .meta-badges {
@@ -528,6 +931,7 @@ body::after {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 5px;
+
   font-size: 11.5px;
 }
 
@@ -545,6 +949,12 @@ body::after {
   border: 1px solid #A9C8DD;
 }
 
+[data-theme="dark"] .course-badge {
+  background: #344C5B;
+  color: #D5E7F0;
+  border-color: #607D8D;
+}
+
 .badge-tinggi {
   background: #fef2f2;
   color: #b91c1c;
@@ -560,6 +970,21 @@ body::after {
   color: #15803d;
 }
 
+[data-theme="dark"] .badge-tinggi {
+  background: #493137;
+  color: #FFAAAA;
+}
+
+[data-theme="dark"] .badge-sedang {
+  background: #4A4030;
+  color: #F2CC8F;
+}
+
+[data-theme="dark"] .badge-rendah {
+  background: #30483D;
+  color: #A8D9B8;
+}
+
 .deadline-badge {
   background: var(--surface-soft);
   color: var(--muted);
@@ -572,68 +997,72 @@ body::after {
   border-color: #fecaca;
 }
 
+[data-theme="dark"] .deadline-badge.overdue {
+  background: #493137;
+  color: #FFAAAA;
+  border-color: #89545C;
+}
+
 /* =========================================
-   BUTTON HAPUS
+   20. DELETE TASK
    ========================================= */
 
 .btn-hapus {
+  flex-shrink: 0;
+
+  padding: 7px 12px;
+  border: none;
+  border-radius: 999px;
+
   background: var(--danger-soft);
   color: var(--danger);
-  border: none;
-  padding: 7px 12px;
-  border-radius: 999px;
+
   font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .btn-hapus:hover {
-  background: #fee2e2;
+  background: var(--danger);
+  color: white;
 }
 
 /* =========================================
-   EMPTY STATE
+   21. EMPTY STATE
    ========================================= */
 
 .empty-state {
-  text-align: center;
   padding: 24px;
+
   border: 1px dashed var(--border-strong);
   border-radius: 12px;
-  color: var(--muted);
-  font-size: 13.5px;
 
-  background:
-    radial-gradient(circle at 10% 15%, rgba(147, 5, 0, 0.06) 2px, transparent 3px),
-    rgba(255, 253, 247, 0.25);
+  color: var(--muted);
+  background: rgba(255, 253, 247, 0.25);
+
+  text-align: center;
+  font-size: 13.5px;
+}
+
+[data-theme="dark"] .empty-state {
+  background: rgba(41, 52, 61, 0.65);
 }
 
 /* =========================================
-   GENERAL TRANSITIONS
+   22. HIDDEN ELEMENT
    ========================================= */
 
-button {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-button:hover {
-  transform: translateY(-2px);
+[hidden] {
+  display: none !important;
 }
 
 /* =========================================
-   RESPONSIVE MOBILE
+   23. RESPONSIVE TABLET AND MOBILE
    ========================================= */
 
 @media (max-width: 520px) {
   body {
     padding: 18px 12px 32px;
-
-    background-size:
-      24px 24px,
-      38px 38px,
-      cover;
+    background-size: 24px 24px, 38px 38px, cover;
   }
 
   body::before {
@@ -654,6 +1083,63 @@ button:hover {
     padding: 18px;
   }
 
+  .app-header {
+    gap: 8px;
+  }
+
+  .app-header h1 {
+    font-size: 21px;
+  }
+
+  .app-header p {
+    font-size: 12px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .btn-theme {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .btn-add-topic {
+    padding: 8px 10px;
+    font-size: 10.5px;
+  }
+
+  /* Kartu Topic */
+  .topic-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .topic-info {
+    width: 100%;
+  }
+
+  .topic-info h3 {
+    font-size: 18px;
+  }
+
+  .topic-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .btn-open-topic,
+  .btn-edit-topic,
+  .btn-delete-topic {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+
+  /* Form */
   .input-row {
     flex-direction: column;
   }
@@ -662,314 +1148,65 @@ button:hover {
     width: 100%;
   }
 
-  .app-header h1 {
-    font-size: 21px;
+  .form-meta-row {
+    align-items: flex-start;
+    flex-direction: column;
   }
-}
 
+  .priority-row,
+  .deadline-wrap {
+    width: 100%;
+  }
 
-/* =========================================
-   TOPIC PAGE
-   ========================================= */
+  .toolbar {
+    align-items: flex-start;
+  }
 
-.topic-page {
-  width: 100%;
-}
+  .filter-group {
+    gap: 5px;
+  }
 
-.topic-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
+  .filter-btn {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
 
-/* Kartu Topic */
-
-.topic-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  padding: 16px;
-  border-radius: 15px;
-
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-
-  box-shadow:
-    2px 4px 10px rgba(91, 55, 40, 0.06),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2);
-
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.topic-card::after {
-  content: "✧";
-  position: absolute;
-  top: 5px;
-  right: 9px;
-  font-size: 13px;
-  color: var(--accent);
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.topic-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 16px rgba(91, 55, 40, 0.1);
-}
-
-/* Informasi Topic */
-
-.topic-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.topic-info h3 {
-  margin: 0 0 5px;
-  font-family: 'Merguda Serif', Georgia, serif;
-  font-size: 19px;
-  font-weight: normal;
-  overflow-wrap: anywhere;
-}
-
-.topic-info p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* Tombol Topic */
-
-.topic-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.btn-open-topic,
-.btn-edit-topic {
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-open-topic {
-  border: none;
-  background: var(--accent-grad);
-  color: white;
-}
-
-.btn-edit-topic {
-  border: 1px solid var(--border);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.btn-open-topic:hover,
-.btn-edit-topic:hover {
-  opacity: 0.85;
-}
-
-/* Tombol Kembali */
-
-.btn-back {
-  margin-bottom: 18px;
-  padding: 7px 13px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-back:hover {
-  background: var(--surface-soft);
-}
-
-/* Halaman yang disembunyikan */
-
-[hidden] {
-  display: none !important;
-}
-
-/* Responsive Topic */
-
-@media (max-width: 520px) {
-  .topic-card {
-    padding: 14px 12px;
+  /* Daftar Tugas */
+  .todo-item {
     gap: 8px;
+    padding: 11px 10px;
   }
 
-  .topic-info h3 {
-    font-size: 17px;
+  .todo-title {
+    font-size: 13.5px;
   }
 
-  .topic-actions {
-    gap: 4px;
-  }
-
-  .btn-open-topic,
-  .btn-edit-topic {
-    padding: 7px 9px;
+  .btn-hapus {
+    padding: 6px 9px;
     font-size: 11px;
   }
 }
 
-
 /* =========================================
-   ADD NEW TOPIC
+   24. TRANSITIONS
    ========================================= */
 
-.btn-add-topic {
-  padding: 9px 14px;
-  border: none;
-  border-radius: 999px;
-  background: var(--accent-grad);
-  color: white;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.topic-form {
-  margin-bottom: 18px;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface-soft);
-}
-
-.topic-form label {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
+.todo-app,
+.topic-card,
+.todo-item,
+.todo-form,
+.topic-form,
+.counter-pill,
+.filter-btn,
+.radio-option,
+.btn-theme,
+#todo-input,
+#todo-course,
+#todo-search,
 #topic-name {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fffdf7;
-  color: var(--text);
-  font-size: 14px;
-}
-
-#topic-name:focus {
-  outline: 2px solid var(--accent);
-}
-
-.topic-form-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.btn-save-topic,
-.btn-cancel-topic {
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-save-topic {
-  border: none;
-  background: var(--accent-grad);
-  color: white;
-}
-
-.btn-cancel-topic {
-  border: 1px solid var(--border);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-/* Memastikan form tugas tetap tampil */
-.detail-page .todo-form {
-  display: block;
-  width: 100%;
-}
-
-
-/* =========================================
-   TOMBOL HAPUS TOPIC
-   ========================================= */
-
-.btn-delete-topic {
-  padding: 8px 12px;
-  border: 1px solid var(--danger);
-  border-radius: 999px;
-  background: var(--danger-soft);
-  color: var(--danger);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.btn-delete-topic:hover {
-  background: var(--danger);
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-/* Tampilan tombol Topic di layar kecil */
-@media (max-width: 520px) {
-  .topic-actions {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .btn-delete-topic,
-  .btn-edit-topic,
-  .btn-open-topic {
-    padding: 7px 10px;
-    font-size: 11px;
-  }
-}
-
-/* =========================================
-   PENCARIAN TUGAS
-   ========================================= */
-
-.search-row {
-  width: 100%;
-  margin-bottom: 14px;
-}
-
-#todo-search {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fffdf7;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-  transition: 0.25s ease;
-}
-
-#todo-search::placeholder {
-  color: var(--muted);
-  opacity: 0.8;
-}
-
-#todo-search:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }

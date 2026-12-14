@@ -684,7 +684,47 @@ btnClearDone.addEventListener("click", function () {
 });
 
 // ==============================
-// 12. TAMPILAN AWAL
+// 12. DARK MODE
+// ==============================
+
+const themeButtons = document.querySelectorAll(".btn-theme");
+
+function terapkanTema(tema) {
+  if (tema === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+
+  themeButtons.forEach(function (btn) {
+    btn.textContent = tema === "dark" ? "☀️" : "🌙";
+
+    btn.title = tema === "dark"
+      ? "Ganti ke Light Mode"
+      : "Ganti ke Dark Mode";
+  });
+}
+
+// Mengambil tema yang tersimpan
+const temaTersimpan = localStorage.getItem("todo_theme_v1") || "light";
+
+terapkanTema(temaTersimpan);
+
+// Mengganti tema saat tombol diklik
+themeButtons.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const temaSekarang =
+      document.documentElement.getAttribute("data-theme");
+
+    const temaBaru = temaSekarang === "dark" ? "light" : "dark";
+
+    localStorage.setItem("todo_theme_v1", temaBaru);
+    terapkanTema(temaBaru);
+  });
+});
+
+// ==============================
+// 13. TAMPILAN AWAL
 // ==============================
 
 renderTopic();
